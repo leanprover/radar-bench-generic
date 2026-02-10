@@ -7,7 +7,11 @@ OUT="$2"
 
 cd "$REPO"
 
-# Execute benchmark suite
+# Let the benchmark suite know that it's running in radar,
+# in case it needs to do any radar-specific adjustments.
+export IN_RADAR=1
+
+# Execute the benchmark suite
 if [ -f "bench" ]; then
   bench
 elif [ -f "bench/run" ]; then
